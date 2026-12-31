@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A New Year surprise for you</title>
+<meta name="claude:search" content="An interactive New Year greeting that ends in a confession of feelings. Tap to light fireworks, pop balloons to reveal notes, then say yes. A night lakeside scene with a lit town, a moon and two people watching the sky.">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Kalam:wght@400;700&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#fff3e4;--cream:#ffe3c2;--coral:#ff8e76;--gold:#ffc766;--blush:#ffb9b3;--teal:#6fd0c4;--dark:#2a1018}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}
+html{background:#04161f}
+body{color:var(--ink);font:500 1.1rem/1.6 Nunito,system-ui,sans-serif;text-align:center;overflow-x:clip}
+/* scene */
+.sky,.scene,canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.sky{background:linear-gradient(#04161f,#0a3344 34%,#285063 54%,#74495c 69%,#b85f5c 78%,#5d3a4b 78%,#173844 88%,#08222d)}
+.moon{position:absolute;top:7%;right:9%;width:clamp(46px,9vw,92px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8e8,#ffdfae);box-shadow:0 0 70px 14px #ffdfae40}
+.star{position:absolute;border-radius:50%;background:var(--ink);animation:tw 3s infinite alternate}
+@keyframes tw{to{opacity:.15}}
+.town{position:absolute;left:0;bottom:22%;width:100%;height:11%}
+.shore{position:absolute;left:50%;bottom:0;width:max(100%,760px);height:27%;transform:translateX(-50%)}
+.pair{position:absolute;left:50%;bottom:14.5%;height:15%;transform:translateX(-50%)}
+/* content */
+main{min-height:100%;display:grid;place-items:center;position:relative;padding:max(28px,env(safe-area-inset-top,0px)) 20px 31vh}
+section{display:none;max-width:460px;width:100%}
+section.on{display:block;animation:in .8s ease both}@keyframes in{from{opacity:0;transform:translateY(18px)}}
+h1,h2{font:400 clamp(2.5rem,11vw,4rem)/1.08 Shrikhand,Georgia,serif;margin:0 0 .4em;color:var(--cream);text-wrap:balance;text-shadow:0 3px 0 #04161f80;outline:0}
+h2{font-size:clamp(2rem,8vw,2.8rem)}
+p{margin:0 0 1em;text-wrap:pretty;text-shadow:0 1px 8px #04161fb0}
+button{font:800 1.05rem/1.3 Nunito,system-ui,sans-serif;border:0;border-radius:99px;min-height:50px;padding:14px 28px;margin:8px 4px;background:linear-gradient(#ffa48c,#ff7f69);color:var(--dark);cursor:pointer;box-shadow:inset 0 1px 0 #ffffff80,0 8px 22px #04161f80;transition:transform .15s}
+button:hover:not(:disabled){transform:translateY(-2px)}button:active:not(:disabled){transform:scale(.96)}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+/* soundtrack rows */
+.row{display:flex;align-items:center;gap:14px;width:100%;margin:10px 0;padding:12px 20px 12px 12px;min-height:68px;border-radius:20px;background:#0c303df0;color:var(--ink);text-align:left;text-decoration:none;font-weight:800;box-shadow:inset 0 0 0 1px #ffe3c238,0 8px 22px #04161f60;transition:transform .15s}
+.row svg{flex:none;width:44px;height:44px}
+.row span{flex:1}
+.row.sel{background:var(--gold);color:var(--dark)}
+.eq{display:none;gap:3px;align-items:end;height:22px}.sel .eq{display:flex}
+.eq i{width:4px;height:100%;border-radius:2px;background:var(--dark);transform-origin:bottom;animation:eq .7s infinite alternate ease-in-out}
+.eq i:nth-child(2){animation-delay:-.35s}.eq i:nth-child(3){animation-delay:-.55s}@keyframes eq{from{transform:scaleY(.25)}}
+/* balloons */
+.balloons{display:grid;grid-template-columns:repeat(2,minmax(0,150px));justify-content:center;gap:52px 30px;margin:20px 0 54px}
+.balloons button{--c:var(--coral);--d:#d9503f;position:relative;margin:0;padding:12px;width:100%;aspect-ratio:5/6;border-radius:50%/44% 44% 56% 56%;background:radial-gradient(ellipse 16% 11% at 31% 23%,#ffffffd0,#fff0),radial-gradient(circle at 36% 28%,var(--c) 30%,var(--d));box-shadow:none;animation:bob 3.4s infinite alternate ease-in-out}
+.balloons button:nth-child(2){--c:var(--gold);--d:#e0912c;animation-delay:-1.2s}
+.balloons button:nth-child(3){--c:var(--teal);--d:#2f9389;animation-delay:-2.1s}
+.balloons button:nth-child(4){--c:var(--blush);--d:#e07f86;animation-delay:-.6s}
+@keyframes bob{from{translate:0 5px}to{translate:0 -6px}}
+.balloons button::before{content:"";position:absolute;left:50%;top:calc(100% - 3px);width:16px;height:11px;margin-left:-8px;background:var(--d);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.balloons button::after{content:"";position:absolute;left:50%;top:calc(100% + 7px);width:9px;height:36px;border-left:1.5px solid #ffe3c2b0;border-radius:50%}
+.balloons button.popped{background:#fff6e8;color:#43202a;border-radius:5px;font:700 1.12rem/1.35 Kalam,cursive;cursor:default;box-shadow:0 10px 24px #04161f80;rotate:-3deg;animation:pop .35s ease-out}
+.balloons button.popped:nth-child(even){rotate:2.5deg}
+.balloons .popped::before,.balloons .popped::after{display:none}
+@keyframes pop{from{scale:.5}60%{scale:1.08}}
+/* letter */
+.letter{position:relative;background:linear-gradient(100deg,#fffaf0,#fbe9d2);color:#43202a;border-radius:4px;padding:32px 26px 44px;margin:0 0 34px;text-align:left;font:400 1.2rem/1.55 Kalam,cursive;box-shadow:0 18px 44px #04161fa0;rotate:-1deg}
+.letter p{opacity:0;transition:opacity 1.2s;margin:0 0 .9em;text-shadow:none}.letter p.v{opacity:1}
+.seal{position:absolute;right:26px;bottom:-24px;width:64px;height:64px;filter:drop-shadow(0 4px 5px #0005)}
+.rose{height:min(25vh,210px);display:block;margin:0 auto 10px;transform-origin:50% 100%;animation:sway 4s infinite alternate ease-in-out}
+@keyframes sway{from{rotate:-3deg}to{rotate:3deg}}
+.yes{display:block;width:min(100%,270px);margin:8px auto;font-size:1.25rem;min-height:60px}
+.yes svg{width:22px;height:22px;vertical-align:-4px;margin-left:6px}
+@media(max-width:700px){.moon{top:16px;right:18px;width:44px}main{padding-top:max(76px,env(safe-area-inset-top,0px))}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"><div class="moon"></div></div>
+<canvas id="c" aria-hidden="true"></canvas>
+<div class="scene" aria-hidden="true">
+<svg class="town" viewBox="0 0 1200 110" preserveAspectRatio="none"><path fill="#54384f" d="M0 110V62Q130 10 270 54Q400 88 540 48T820 52Q960 -6 1090 40Q1150 60 1200 48V110Z"/><path fill="#1c2f3f" d="M0 110V84H50V70H92V88H150V62L172 46L194 62V86H260V74H318V90H400V66H440V84H520V94H640V80H690V58H724V84H800V70L824 52L848 70V88H930V74H985V90H1060V64H1100V82H1200V110Z"/><path stroke="#ffd58a" stroke-width="5" stroke-dasharray="5 17 5 41 5 29" d="M8 97H1195M64 80H90M160 72H190M408 76H436M696 70H720M806 78H842M1066 76H1096"/></svg>
+<svg class="shore" viewBox="0 0 1200 270" preserveAspectRatio="none"><path fill="#0b2c37" d="M0 120Q250 70 480 130T1200 90V270H0Z"/><path fill="#041720" d="M0 210Q300 120 600 118T1200 200V270H0Z"/></svg>
+<svg class="pair" viewBox="0 0 200 150"><g fill="#041720"><circle cx="78" cy="42" r="16"/><path d="M50 150Q46 72 68 62Q90 56 97 78Q104 110 102 150Z"/><circle cx="116" cy="52" r="15"/><path d="M101 54Q99 34 118 35Q136 38 133 64Q131 78 137 88L112 74Z"/><path d="M94 150Q94 84 110 72Q134 66 143 92Q152 120 150 150Z"/><path d="M30 150Q100 128 172 150Z"/></g><path fill="none" stroke="#ff9f86" stroke-width="2.5" stroke-linecap="round" d="M63 36Q68 25 79 25M133 90Q143 98 146 122M57 82Q52 98 51 118"/></svg>
+</div>
+<main>
+<section class="on">
+<h1>Welcome to 2027, Nisha!</h1>
+<p>I could have sent “HNY” like a normal person. Instead, here are fireworks. Tap anywhere for more.</p>
+<button data-next>There’s more?</button>
+</section>
+<section class="songs">
+<h2>Choose our soundtrack</h2>
+<p>A song is already playing for you. Pick another mood if you like.</p>
+<button class="row" data-s="0"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#174b59"/><path fill="#ffe3c2" d="M27 10A13 13 0 1 0 34 29A11 11 0 0 1 27 10Z"/></svg><span>Midnight calm</span><span class="eq" style="flex:none" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<button class="row" data-s="1"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#174b59"/><path fill="#ffb9b3" d="M21 22Q8 4 7 16Q8 25 21 23ZM23 22Q36 4 37 16Q36 25 23 23Z"/><path fill="#ff8e76" d="M21 23Q8 27 13 34Q19 36 21 25ZM23 23Q36 27 31 34Q25 36 23 25Z"/><path stroke="#fff3e4" stroke-width="2" stroke-linecap="round" d="M22 17V32"/></svg><span>Butterflies</span><span class="eq" style="flex:none" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<button class="row" data-s="2"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#174b59"/><path fill="#fff3e4" d="M17 22H27V36H17Z"/><path fill="#e3c4ae" d="M23 22H27V36H23Z"/><path fill="#ffc766" d="M22 6Q30 15 22 20Q14 15 22 6Z"/></svg><span>Slow dance</span><span class="eq" style="flex:none" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<button id="go2" data-next hidden>Continue with this one</button>
+</section>
+<section>
+<h2>Pop all four balloons</h2>
+<div class="balloons">
+<button data-t="Your smile fixes my worst days.">Pop me</button>
+<button data-t="Talking to you makes time disappear.">Pop me</button>
+<button data-t="You make ordinary things fun.">Pop me</button>
+<button data-t="I wish you every good thing in 2027.">Pop me</button>
+</div>
+<button id="go" data-next hidden>I wrote you something</button>
+</section>
+<section>
+<h2>How I feel about you</h2>
+<div class="letter">
+<p>Dear Nisha,</p>
+<p>Some people arrive quietly, and then nothing sounds the same without them. That’s you.</p>
+<p>I’ve saved up small things to tell you: the funny ones, the silly ones, the ones at 2 a.m.</p>
+<p>I can’t promise a perfect year. I can promise to listen, to show up, and to be gentle with your heart.</p>
+<p>When the clock struck twelve, I didn’t need a big wish. I only thought of you.</p>
+<svg class="seal" viewBox="0 0 64 64" aria-hidden="true"><path fill="#b8323e" d="M32 2Q42 0 48 8Q60 10 59 22Q66 32 59 42Q59 54 47 56Q38 65 29 60Q16 63 11 52Q0 46 4 34Q0 22 10 15Q18 3 32 2Z"/><circle cx="32" cy="32" r="21" fill="#d1444d"/><path fill="#8f2230" transform="translate(18 19) scale(1.17)" d="M12 21C2 13 1 9 2 6C4 1 10 2 12 6C14 2 20 1 22 6C23 9 22 13 12 21Z"/></svg>
+</div>
+<button data-next>Keep going</button>
+</section>
+<section>
+<svg class="rose" viewBox="0 0 160 220" aria-hidden="true"><path fill="none" stroke="#2f8a6c" stroke-width="6" stroke-linecap="round" d="M80 98Q88 160 78 216"/><path fill="#3fa57f" d="M83 158Q96 126 136 130Q128 162 83 158Z"/><path fill="#2b7c62" d="M81 182Q66 152 28 160Q40 190 81 182Z"/><path fill="#2f8a6c" d="M80 112Q52 112 44 88L80 98L116 88Q108 112 80 112Z"/><path fill="#b92c40" d="M80 108Q26 104 26 52Q40 40 58 48L102 48Q120 40 134 52Q134 104 80 108Z"/><path fill="#d8404f" d="M40 44Q48 12 80 14Q112 12 120 44Q116 84 80 90Q44 84 40 44Z"/><path fill="#a82238" d="M54 42Q60 24 82 24Q106 26 107 44Q98 58 80 58Q60 58 54 42Z"/><path fill="#f0646a" d="M62 42Q66 30 82 31Q98 33 98 44Q92 52 80 51Q66 51 62 42Z"/><path fill="none" stroke="#a82238" stroke-width="3" stroke-linecap="round" d="M88 42Q82 35 74 40Q72 47 82 47"/><path fill="#f0646a" d="M26 52Q36 80 80 106Q30 106 26 52Z"/><path fill="#e44f5b" d="M134 52Q128 70 72 104Q132 112 134 52Z"/></svg>
+<h2>Nisha, I really like you</h2>
+<p>Not just “New Year message” like. I’d love to start 2027 with you.</p>
+<button class="yes" data-a="yes">Yes <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#a01f38" d="M12 21C2 13 1 9 2 6C4 1 10 2 12 6C14 2 20 1 22 6C23 9 22 13 12 21Z"/></svg></button>
+<button class="yes" data-a="yes">Definitely yes</button>
+</section>
+<section>
+<h2 id="rt"></h2>
+<p id="rp"></p>
+</section>
+</main>
+<script>
+const s=[...document.querySelectorAll('section')],c=document.getElementById('c'),x=c.getContext('2d');
+let i=0,p=[],run=false;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,last=0;
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);x.lineCap='round'}size();addEventListener('resize',size);
+const cols=['#ff8e76','#ffc766','#ffb9b3','#6fd0c4','#fff3e4'];
+function start(){if(!run){run=true;last=performance.now();requestAnimationFrame(tick)}}
+function boom(a,b,heart){if(calm)return;const col=cols[Math.random()*5|0],col2=cols[Math.random()*5|0],n=heart?70:80,z=Math.min(1.25,.75+W/2400);
+for(let k=0;k<n;k++){const t=k/n*6.283;let u,v;
+if(heart){u=16*Math.sin(t)**3*.3;v=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*.3}
+else{const s=k%3?4.6+Math.random()*1.2:1+Math.random()*2.4;u=Math.cos(t)*s;v=Math.sin(t)*s}
+const l=heart?95:65+Math.random()*35;p.push({x:a,y:b,u:u*z,v:v*z,l,m:l,col:heart?'#ff8e76':k%3?col:col2})}start()}
+// a rocket climbs from the lake, then bursts at (a,b)
+function rocket(a,b,heart){if(calm)return;p.push({x:a+(Math.random()-.5)*60,y:H*.78,tx:a,ty:b,l:34,m:34,col:'#ffe3c2',heart});start()}
+function tick(now){const f=Math.max(0,Math.min((now-last)/16.7,3));last=now;x.clearRect(0,0,W,H);const sea=H*.78,done=[];
+for(const q of p){const ox=q.x,oy=q.y;q.l-=f;
+if(q.tx!==undefined){const e=1-Math.pow(.88,f);q.x+=(q.tx-q.x)*e;q.y+=(q.ty-q.y)*e;if(q.l<=0)done.push(q)}
+else{const g=Math.pow(.965,f);q.u*=g;q.v=q.v*g+.035*f;q.x+=q.u*f;q.y+=q.v*f}
+if(q.l<=0)continue;const al=Math.min(1,q.l/q.m*1.5);x.strokeStyle=q.col;x.lineWidth=2.4;x.globalAlpha=al;
+x.beginPath();x.moveTo(ox-(q.x-ox)*2.5,oy-(q.y-oy)*2.5);x.lineTo(q.x,q.y);x.stroke();
+if(q.y<sea){const ry=sea+(sea-q.y)*.28;x.globalAlpha=al*.28;x.beginPath();x.moveTo(q.x-4,ry);x.lineTo(q.x+4,ry);x.stroke()}}
+p=p.filter(q=>q.l>0);done.forEach(q=>boom(q.tx,q.ty,q.heart));
+if(p.length)requestAnimationFrame(tick);else{run=false;x.clearRect(0,0,W,H)}}
+function show(n){s[i].classList.remove('on');i=n;s[i].classList.add('on');scrollTo(0,0);const t=s[i].querySelector('h2');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}
+function party(heart){for(let k=0;k<7;k++)setTimeout(()=>rocket(W*(.1+Math.random()*.8),H*(.1+Math.random()*.38),heart&&k%2===0),k*380)}
+let popped=0,ac,timer;
+const tunes=[[[262,330,392,494,440,392,330,294],.6],[[523,659,784,659,880,784,659,587],.3],[[220,262,330,440,392,330,294,247],.8]];
+function play(n,b){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();clearInterval(timer);
+const [notes,d]=tunes[n];let k=0;
+const one=()=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=notes[k++%notes.length];
+g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.12,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+d*1.8);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d*2)};
+one();timer=setInterval(one,d*1000);
+document.querySelectorAll('[data-s]').forEach(q=>q.classList.toggle('sel',q===b));document.getElementById('go2').hidden=false}
+const sky=document.getElementById('sky');
+for(let k=0;k<90;k++){const d=document.createElement('i'),z=1+Math.random()*2;d.className='star';d.style.cssText=`left:${Math.random()*100}%;top:${Math.random()**1.4*62}%;width:${z}px;height:${z}px;animation-delay:-${Math.random()*6}s`;sky.prepend(d)}
+document.addEventListener('click',e=>{
+const b=e.target.closest('button');
+if(b){const o=b.getBoundingClientRect();boom(o.left+o.width/2,o.top+o.height/2)}else rocket(e.clientX,Math.min(e.clientY,H*.6));
+if(!b)return;
+if('next'in b.dataset){show(i+1);const l=s[i].querySelectorAll('.letter p');l.forEach((q,k)=>setTimeout(()=>q.classList.add('v'),400+k*2200))}
+if(!ac&&!('s'in b.dataset))play(0,document.querySelector('[data-s="0"]'));
+if(b.dataset.s)play(+b.dataset.s,b)
+if(b.dataset.t&&!b.disabled){b.textContent=b.dataset.t;b.disabled=true;b.classList.add('popped');if(++popped===4)document.getElementById('go').hidden=false}
+const a=b.dataset.a;if(a){const r={yes:['Best New Year ever!','You said yes. I’m smiling like an idiot right now.']}[a];
+document.getElementById('rt').textContent=r[0];document.getElementById('rp').textContent=r[1];show(s.length-1);if(a==='yes')party(true)}
+});
+party();
+</script>
+</body>
+</html>
